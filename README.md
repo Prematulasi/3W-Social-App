@@ -72,12 +72,20 @@ Base path `/api`. 🔒 = requires `Authorization: Bearer <token>`.
 
 Errors return `{ "message": "..." }` with proper status codes (400, 401, 403, 404, 409, 5xx).
 
+## Live Application
+
+https://orbit-social-app-jgd4.onrender.com/login
+
 ## Deployment
-1. **MongoDB Atlas:** create a free cluster, add a database user, allow network access (`0.0.0.0/0` for Render), copy the connection string into `MONGO_URI`.
-2. **Cloudinary:** copy cloud name, API key and secret from the dashboard.
-3. **Render (backend):** New Web Service → connect the repo → Root Directory `backend` → Build `npm install` → Start `npm start` → Health Check Path `/api/health`. Add all backend env vars. Set `CLIENT_URL` to your Vercel URL.
-4. **Vercel (frontend):** Import the repo → Root Directory `frontend` → Framework Vite. Add `VITE_API_URL=https://<your-render-service>.onrender.com/api`. `vercel.json` already rewrites all routes to `index.html`, so refreshes on `/feed` work.
-5. Redeploy the backend if you change `CLIENT_URL`. Render's free tier sleeps when idle, so the first request can take about 30 seconds.
+
+1. **MongoDB Atlas:** Create a cluster, add a database user, configure network access, and add the connection string to `MONGO_URI`.
+2. **Cloudinary:** Configure cloud name, API key, and API secret for image uploads.
+3. **Render (Backend):** Deploy as a Web Service with Root Directory `backend`, Build Command `npm install`, and Start Command `npm start`.
+4. **Render (Frontend):** Deploy as a Static Site with Root Directory `frontend`, Build Command `npm install && npm run build`, and Publish Directory `dist`.
+5. Configure frontend environment variable `VITE_API_URL` with the deployed backend API URL ending in `/api`.
+6. Set backend `CLIENT_URL` to the deployed frontend URL and redeploy the backend if this value changes.
+
+Render's free tier may sleep when idle, so the first request can take some time to respond.
 
 ## Testing
 With the API running, `cd backend && API_URL=http://localhost:5000/api npm run smoke` exercises signup, duplicate email, login, wrong password, session, empty-post rejection, post creation, like/unlike/concurrent likes, comments, user and post search, community endpoints, email privacy and delete permissions.
