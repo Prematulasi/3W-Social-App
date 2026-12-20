@@ -74,7 +74,7 @@ Errors return `{ "message": "..." }` with proper status codes (400, 401, 403, 40
 
 
 ## Live Application
-https://orbit-social-app-jgd4.onrender.com/login
+https://orbit-social-app-jgd4.onrender.com
 
 ## Deployment
 
