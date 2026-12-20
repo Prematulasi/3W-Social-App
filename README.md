@@ -72,8 +72,8 @@ Base path `/api`. 🔒 = requires `Authorization: Bearer <token>`.
 
 Errors return `{ "message": "..." }` with proper status codes (400, 401, 403, 404, 409, 5xx).
 
-## Live Application
 
+## Live Application
 https://orbit-social-app-jgd4.onrender.com/login
 
 ## Deployment
